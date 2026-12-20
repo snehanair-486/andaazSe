@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF9F0;
+  --color-cream-soft: #FCF3E6;
+  --color-terracotta: #C66B45;
+  --color-terracotta-dark: #A95432;
+  --color-terracotta-light: #DF8D6B;
+  --color-brown: #51372C;
+  --color-brown-muted: #765B4E;
+  --color-brown-deep: #3A251D;
+  --color-peach: #F5E3D5;
+  --color-peach-dark: #E8CEB8;
+  --color-sage: #78866B;
+  --color-sage-dark: #5F6C54;
+  --color-sage-light: #E8EDE3;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 4px 20px -4px rgba(81, 55, 44, 0.08), 0 1px 4px -1px rgba(81, 55, 44, 0.04);
+  --shadow-card: 0 10px 30px -10px rgba(81, 55, 44, 0.10), 0 2px 6px -2px rgba(81, 55, 44, 0.04);
+  --shadow-lift: 0 18px 40px -14px rgba(81, 55, 44, 0.16), 0 4px 12px -4px rgba(81, 55, 44, 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-brown);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: var(--color-terracotta);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle cookbook paper grain texture */
+.paper-surface {
+  background-color: #FFF9F0;
+  background-image:
+    radial-gradient(rgba(198, 107, 69, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(81, 55, 44, 0.025) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Gentle animated waveform bars for recording */
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave {
+  animation: wavePulse 1.1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Soft ring pulse when actively recording */
+@keyframes recordRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-record-ring {
+  animation: recordRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Subtle fade/rise entrance */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hide scrollbars on horizontal filter rails while remaining scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Shimmer for processing stage */
+@keyframes gentleShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    #C66B45 0%,
+    #DF8D6B 45%,
+    #C66B45 100%
+  );
+  background-size: 200% 100%;
+  animation: gentleShimmer 2s linear infinite;
+}
+
+/* Smooth print styles for cookbook recipes */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

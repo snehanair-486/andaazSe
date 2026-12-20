@@ -1,0 +1,19 @@
+{
+  "name": "andaaz-se-backend",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Andaaz Se Express backend with Groq AI transcription, recipe extraction, and SQLite persistence",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "groq-sdk": "^1.6.0",
+    "multer": "^2.5.0"
+  }
+}
